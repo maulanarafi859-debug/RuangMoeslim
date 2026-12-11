@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RuangMoeslim — Bimbel &amp; Panduan Ibadah Islam</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <!-- Header & Navigasi -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#beranda" class="brand">
+        <span class="brand-icon" aria-hidden="true">☪</span>
+        <div class="brand-text">
+          <strong>RuangMoeslim</strong>
+          <span>Bimbingan belajar ibadah</span>
+        </div>
+      </a>
+
+      <nav class="main-nav" id="mainNav" aria-label="Navigasi Utama">
+        <a href="#beranda" class="nav-link active">Beranda</a>
+        <a href="#materi" class="nav-link">Materi Ibadah</a>
+        <a href="#hadits" class="nav-link">Koleksi Hadits</a>
+        <a href="#checklist" class="nav-link">Mutaba'ah Harian</a>
+      </nav>
+
+      <div class="header-actions">
+        <button type="button" id="themeToggle" class="theme-btn" aria-label="Ganti Mode Gelap atau Terang" title="Ganti Tema Gelap / Terang">
+          <span class="theme-icon" id="themeIcon">🌙</span>
+          <span class="theme-label" id="themeLabel">Mode Gelap</span>
+        </button>
+        <button type="button" id="menuToggle" class="menu-btn" aria-label="Buka Menu Navigasi" aria-expanded="false">
+          ☰
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero Section -->
+    <section id="beranda" class="hero">
+      <div class="container hero-grid">
+        <div class="hero-content">
+          <span class="badge">Platform Pembelajaran Islam Terstruktur</span>
+          <h1>Belajar Ibadah &amp; Hadits Lebih Mudah, Interaktif, dan Terarah</h1>
+          <p class="hero-desc">
+            Dirancang untuk mendampingi pemula, pelajar, hingga pembelajar mandiri memahami tata cara bersuci, shalat, puasa, zakat, doa harian, serta hadits pilihan lengkap dengan teks Arab, transliterasi, terjemahan, dan penjelasan ringkas.
+          </p>
+
+          <div class="hero-stats">
+            <div class="stat-item">
+              <strong id="totalMateriCount">6</strong>
+              <span>Modul Ibadah</span>
+            </div>
+            <div class="stat-item">
+              <strong id="totalHaditsCount">8</strong>
+              <span>Hadits Pilihan</span>
+            </div>
+            <div class="stat-item">
+              <strong>100%</strong>
+              <span>Teks Arab &amp; Penjelasan</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-card">
+          <div class="hadits-spotlight-header">
+            <span>Hadits Hari Ini</span>
+            <button type="button" id="nextSpotlightBtn" class="btn-ghost" title="Tampilkan hadits berikutnya">Hadits Lainnya ↻</button>
+          </div>
+          <div id="heroHaditsBox" class="hadits-spotlight-body">
+            <!-- Diisi otomatis via JavaScript -->
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Bagian Materi Ibadah -->
+    <section id="materi" class="section">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-tag">Bimbingan Belajar</span>
+          <h2>Materi Lengkap Panduan Ibadah Islam</h2>
+          <p>Pilih kategori atau cari topik ibadah tertentu untuk membaca rukun, syarat, langkah praktis, dan hikmahnya.</p>
+        </div>
+
+        <div class="controls-bar">
+          <div class="filter-group" id="materiFilters" role="group" aria-label="Filter Kategori Materi">
+            <button type="button" class="filter-chip active" data-category="all">Semua Materi</button>
+            <button type="button" class="filter-chip" data-category="thaharah">Thaharah &amp; Wudhu</button>
+            <button type="button" class="filter-chip" data-category="shalat">Shalat</button>
+            <button type="button" class="filter-chip" data-category="puasa">Puasa</button>
+            <button type="button" class="filter-chip" data-category="zakat-sedekah">Zakat &amp; Sedekah</button>
+            <button type="button" class="filter-chip" data-category="adab-doa">Adab &amp; Dzikir</button>
+          </div>
+
+          <div class="search-box">
+            <input type="search" id="materiSearch" placeholder="Cari materi" aria-label="Cari materi ibadah" />
+          </div>
+        </div>
+
+        <div id="materiGrid" class="cards-grid">
+          <!-- Diisi otomatis via JavaScript -->
+        </div>
+      </div>
+    </section>
+
+    <!-- Modal Detail Materi -->
+    <div id="materiModal" class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle" hidden>
+      <div class="modal-backdrop" id="modalBackdrop"></div>
+      <div class="modal-panel">
+        <div class="modal-header">
+          <div>
+            <span id="modalCategory" class="badge">Kategori</span>
+            <h3 id="modalTitle">Judul Materi</h3>
+          </div>
+          <button type="button" id="closeModalBtn" class="modal-close" aria-label="Tutup jendela materi">✕</button>
+        </div>
+        <div id="modalBody" class="modal-body">
+          <!-- Konten detail materi diisi via JavaScript -->
+        </div>
+      </div>
+    </div>
+
+    <!-- Bagian Koleksi Hadits -->
+    <section id="hadits" class="section section-alt">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-tag">Sumber Sunnah Nabawiyah</span>
+          <h2>Koleksi Hadits Pilihan &amp; Maknanya</h2>
+          <p>Pelajari hadits-hadits utama tentang niat, kebersihan, shalat, akhlak, menuntut ilmu, dan amal kebaikan.</p>
+        </div>
+
+        <div class="controls-bar">
+          <div class="filter-group" id="haditsFilters" role="group" aria-label="Filter Topik Hadits">
+            <button type="button" class="filter-chip active" data-topic="all">Semua Topik</button>
+            <button type="button" class="filter-chip" data-topic="niat-iman">Niat &amp; Iman</button>
+            <button type="button" class="filter-chip" data-topic="ibadah">Ibadah &amp; Thaharah</button>
+            <button type="button" class="filter-chip" data-topic="akhlak-ilmu">Akhlak &amp; Ilmu</button>
+          </div>
+
+          <div class="search-box">
+            <input type="search" id="haditsSearch" placeholder="Cari hadits atau perawi (misal: Bukhari, niat, senyum)..." aria-label="Cari hadits" />
+          </div>
+        </div>
+
+        <div class="display-options">
+          <label class="toggle-option">
+            <input type="checkbox" id="toggleTransliteration" checked />
+            <span>Tampilkan Transliterasi Latin</span>
+          </label>
+          <label class="toggle-option">
+            <input type="checkbox" id="toggleExplanation" checked />
+            <span>Tampilkan Faedah / Penjelasan</span>
+          </label>
+        </div>
+
+        <div id="haditsList" class="hadits-list">
+          <!-- Diisi otomatis via JavaScript -->
+        </div>
+      </div>
+    </section>
+
+    <!-- Bagian Mutaba'ah / Checklist Ibadah Harian -->
+    <section id="checklist" class="section section-alt">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-tag">Pembiasaan Harian</span>
+          <h2>Catatan Sholat &amp; Ibadah Harian</h2>
+          <p>Pilih tanggal, tandai ibadah yang telah dilakukan, lalu simpan. Setiap catatan akan tersimpan berdasarkan tanggal di browser ini.</p>
+        </div>
+
+        <div class="checklist-card">
+          <div class="daily-record-form">
+            <div class="date-fields">
+              <label for="recordDate">Tanggal catatan</label>
+              <input type="date" id="recordDate" />
+              <strong id="recordDay" class="record-day"></strong>
+            </div>
+            <p class="status-note">Centang sholat dan amalan yang sudah dilakukan pada tanggal tersebut.</p>
+          </div>
+          <div class="progress-wrapper">
+            <div class="progress-label">
+              <span>Progres Ibadah Hari Ini</span>
+              <strong id="progressText">0 / 6 Selesai (0%)</strong>
+            </div>
+            <div class="progress-bar-track" aria-hidden="true">
+              <div class="progress-bar-fill" id="progressBarFill" style="width: 0%;"></div>
+            </div>
+          </div>
+
+          <ul class="checklist-items" id="mutabaahList">
+            <!-- Diisi otomatis via JavaScript -->
+          </ul>
+
+          <div class="checklist-footer">
+            <span id="mutabaahStatus" class="status-note">Centang ibadah, lalu simpan catatan harian.</span>
+            <button type="button" id="saveMutabaahBtn" class="btn btn-primary">Simpan Catatan</button>
+          </div>
+          <div class="record-history">
+            <h3>Riwayat Catatan Harian</h3>
+            <div id="mutabaahHistory" class="history-list"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <strong>RuangMoeslim — Bimbingan belajar ibadah Islam</strong>
+        <p>Media belajar mandiri materi ibadah dan hadits dengan antarmuka responsif serta dukungan mode gelap dan terang.</p>
+      </div>
+      <p class="footer-note">Semoga bermanfaat dalam menambah ilmu dan memperbaiki kualitas ibadah kita sehari-hari.</p>
+    </div>
+  </footer>
+
+  <script src="js/data.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
